@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LionCraft Toolkit - Minecraft 1.21+ Utility Suite</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="mc-toast">
+    <span style="font-size: 24px;">🟩</span>
+    <div>
+      <span class="toast-title">Advancement Made!</span>
+      <span id="toast-msg" style="font-size: 13px;">Copied to Clipboard!</span>
+    </div>
+  </div>
+
+  <header class="grass-banner">
+    <div>
+      <h1 class="mc-title">LIONCRAFT TOOLKIT</h1>
+      <div class="splash-text" id="splash-msg">Modular 1.21+ Edition!</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="nav-bar">
+      <button class="mc-btn active-tab" onclick="switchTab('tab-colors', this)">🎨 Color &amp; MOTD Designer</button>
+      <button class="mc-btn" onclick="switchTab('tab-gradient', this)">🌈 RGB Gradient Text</button>
+      <button class="mc-btn" onclick="switchTab('tab-coords', this)">🧭 Nether &amp; Coords</button>
+      <button class="mc-btn" onclick="switchTab('tab-chunks', this)">🗺️ Chunk &amp; Slime Map</button>
+      <button class="mc-btn" onclick="switchTab('tab-commands', this)">⚡ 1.21+ Command Suite</button>
+      <button class="mc-btn" onclick="switchTab('tab-reference', this)">🧪 Ticks, Potions &amp; Anvil XP</button>
+    </nav>
+
+    <!-- TAB 1: COLOR & MOTD -->
+    <section id="tab-colors" class="tab-panel active">
+      <div class="mc-window">
+        <div class="mc-window-header">
+          <span>MINECRAFT COLOR &amp; FORMATTING DESIGNER</span>
+          <span class="badge-xp">Click any color to insert &amp; copy</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label>Type your Server MOTD or Chat Text:</label>
+            <textarea id="motd-input" class="mc-textarea" rows="3" oninput="renderMotdPreview()">&amp;6&amp;lLionCraft &amp;r&amp;7| &amp;aSurvival &amp;b1.21+&#10;&amp;eWelcome! &amp;d&amp;oSpears, Anvils &amp; Slime Farms</textarea>
+
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin: 10px 0;">
+              <button class="mc-btn" onclick="insertCode('&l')"><b>&amp;l Bold</b></button>
+              <button class="mc-btn" onclick="insertCode('&o')"><i>&amp;o Italic</i></button>
+              <button class="mc-btn" onclick="insertCode('&n')"><u>&amp;n Underline</u></button>
+              <button class="mc-btn" onclick="insertCode('&m')"><s>&amp;m Strike</s></button>
+              <button class="mc-btn" onclick="insertCode('&k')">&amp;k Obfuscated</button>
+              <button class="mc-btn" onclick="insertCode('&r')">&amp;r Reset</button>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top: 10px;">
+              <button class="mc-btn" onclick="copyFormatted('amp')">Copy &amp; Format</button>
+              <button class="mc-btn" onclick="copyFormatted('sec')">Copy § Format</button>
+              <button class="mc-btn" onclick="copyFormatted('unicode')">Copy \u00A7 (server.properties)</button>
+            </div>
+          </div>
+
+          <div>
+            <label>Live Server List MOTD Preview:</label>
+            <div class="mc-server-motd">
+              <div class="server-icon">LC</div>
+              <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; color:#AAA; font-size:13px;">
+                  <span style="color:#FFF; font-weight:700;">LionCraft Network</span>
+                  <span><span style="color:#55FF55;">240</span>/500 📶</span>
+                </div>
+                <div id="preview-motd" style="font-size:15px; line-height:1.3; margin-top:4px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin: 20px 0 10px; font-size:15px; font-weight:800;">Official 16 Chat Colors (Click to Insert &amp; Copy Code)</h3>
+        <div class="color-grid" id="color-swatches"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GRADIENT -->
+    <section id="tab-gradient" class="tab-panel">
+      <div class="mc-window">
+        <div class="mc-window-header">
+          <span>1.16+ HEX GRADIENT TEXT GENERATOR</span>
+          <span class="badge-xp">EssentialsX / MiniMessage / §x</span>
+        </div>
+        <div class="grid-3">
+          <div>
+            <label>Text to Gradient:</label>
+            <input type="text" id="grad-text" class="mc-input" value="LIONCRAFT RANK" oninput="generateGradient()" />
+          </div>
+          <div>
+            <label>Start Hex Color:</label>
+            <input type="color" id="grad-start" value="#FFAA00" style="width:100%; height:40px; cursor:pointer;" oninput="generateGradient()" />
+          </div>
+          <div>
+            <label>End Hex Color:</label>
+            <input type="color" id="grad-end" value="#55FFFF" style="width:100%; height:40px; cursor:pointer;" oninput="generateGradient()" />
+          </div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+          <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin:0;">
+            <input type="checkbox" id="grad-bold" checked onchange="generateGradient()" /> Bold (&amp;l)
+          </label>
+          <select id="grad-format" class="mc-select" style="max-width:290px;" onchange="generateGradient()">
+            <option value="amp">&amp;#RRGGBB (Essentials / CMI)</option>
+            <option value="sec">§x§R§R§G§G§B§B (Vanilla / Spigot)</option>
+            <option value="mini">&lt;gradient:#HEX:#HEX&gt; (MiniMessage)</option>
+          </select>
+          <button class="mc-btn" onclick="copyText(document.getElementById('grad-output').value, 'Gradient Code Copied!')">📋 Copy Gradient Code</button>
+        </div>
+        <label style="margin-top:12px;">Live Preview:</label>
+        <div id="grad-preview" class="mc-chat-box" style="font-size:24px; text-align:center;"></div>
+        <label style="margin-top:12px;">Generated Output:</label>
+        <textarea id="grad-output" class="mc-textarea" rows="3" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 3: NETHER & COORDS -->
+    <section id="tab-coords" class="tab-panel">
+      <div class="mc-window">
+        <div class="mc-window-header">
+          <span>NETHER &amp; OVERWORLD PORTAL LINKER (8:1)</span>
+          <span class="badge-xp">Exact Portal Sync</span>
+        </div>
+        <div class="grid-2">
+          <div class="mc-slot">
+            <h3 style="margin:0 0 10px; color:#55FF55;">🌿 Overworld Coordinates</h3>
+            <div class="grid-3">
+              <div><label style="color:#FFF;">X</label><input type="number" id="ow-x" class="mc-input" value="800" oninput="calcCoords('ow')" /></div>
+              <div><label style="color:#FFF;">Y</label><input type="number" id="ow-y" class="mc-input" value="64" oninput="calcCoords('ow')" /></div>
+              <div><label style="color:#FFF;">Z</label><input type="number" id="ow-z" class="mc-input" value="-1600" oninput="calcCoords('ow')" /></div>
+            </div>
+            <button class="mc-btn" style="margin-top:12px; width:100%;" onclick="copyTp('ow')">📋 Copy /tp Overworld</button>
+          </div>
+
+          <div class="mc-slot">
+            <h3 style="margin:0 0 10px; color:#FF5555;">🔥 Nether Portal Coordinates</h3>
+            <div class="grid-3">
+              <div><label style="color:#FFF;">X</label><input type="number" id="ne-x" class="mc-input" value="100" oninput="calcCoords('ne')" /></div>
+              <div><label style="color:#FFF;">Y</label><input type="number" id="ne-y" class="mc-input" value="64" oninput="calcCoords('ne')" /></div>
+              <div><label style="color:#FFF;">Z</label><input type="number" id="ne-z" class="mc-input" value="-200" oninput="calcCoords('ne')" /></div>
+            </div>
+            <button class="mc-btn" style="margin-top:12px; width:100%;" onclick="copyTp('ne')">📋 Copy /tp Nether</button>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;">
+          <h3 style="margin:0 0 10px; font-size:15px; font-weight:800;">1.21+ Best Ore Distribution Y-Levels</h3>
+          <table class="mc-table">
+            <tr><th>Ore</th><th>Best Y-Level</th><th>Spawn Range &amp; Notes</th></tr>
+            <tr><td>💎 Diamond &amp; Redstone</td><td><strong>Y = -59</strong></td><td>Y -64 to 16 (Avoid lava lakes at Y -54)</td></tr>
+            <tr><td>🔥 Ancient Debris (Netherite)</td><td><strong>Y = 15</strong></td><td>Y 8 to 22 in the Nether</td></tr>
+            <tr><td>🧱 Iron Ore</td><td><strong>Y = 16 or Y = 232</strong></td><td>Stony Peaks / Jagged Peaks give exposed veins</td></tr>
+            <tr><td>🪙 Gold Ore</td><td><strong>Y = -16</strong></td><td>Badlands spawns extra gold from Y 32 to 256</td></tr>
+            <tr><td>💚 Emerald Ore</td><td><strong>Y = 236</strong></td><td>Jagged Peaks, Frozen Peaks, and Grove biomes</td></tr>
+            <tr><td>🔵 Lapis Lazuli</td><td><strong>Y = 0</strong></td><td>Y -64 to 64</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CHUNK & SLIME MAP -->
+    <section id="tab-chunks" class="tab-panel">
+      <div class="mc-window">
+        <div class="mc-window-header">
+          <span>CHUNK, SLIME &amp; SEED MAP FINDER</span>
+          <span class="badge-xp">Interactive Map + Nearest Slime Finder</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="mc-slot">
+            <h3 style="margin:0 0 10px; color:#55FFFF;">1. Edition, Seed &amp; Center Position</h3>
+            <div class="grid-2">
+              <div>
+                <label style="color:#FFF;">Edition Mode:</label>
+                <select id="slime-edition" class="mc-select" onchange="refreshChunkMap()">
+                  <option value="java" selected>Java (64-bit Seed LCG)</option>
+                  <option value="bedrock">Bedrock (Seed-Independent MT19937)</option>
+                </select>
+              </div>
+              <div>
+                <label style="color:#FFF;">World Seed (Java):</label>
+                <input type="text" id="world-seed" class="mc-input" value="-4172144997902289642" oninput="refreshChunkMap()" />
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top:10px;">
+              <div><label style="color:#FFF;">Center Block X:</label><input type="number" id="chk-bx" class="mc-input" value="0" oninput="refreshChunkMap()" /></div>
+              <div><label style="color:#FFF;">Center Block Z:</label><input type="number" id="chk-bz" class="mc-input" value="0" oninput="refreshChunkMap()" /></div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              <button class="mc-btn" onclick="panMap(0, -160)">⬆️ North (-Z)</button>
+              <button class="mc-btn" onclick="panMap(0, 160)">⬇️ South (+Z)</button>
+              <button class="mc-btn" onclick="panMap(-160, 0)">⬅️ West (-X)</button>
+              <button class="mc-btn" onclick="panMap(160, 0)">➡️ East (+X)</button>
+              <button class="mc-btn" onclick="zoomMap(1)">🔍 Zoom In</button>
+              <button class="mc-btn" onclick="zoomMap(-1)">🔎 Zoom Out</button>
+              <button class="mc-btn" onclick="findNearestSlimeChunk()">🎯 Nearest Slime Chunk</button>
+            </div>
+
+            <div style="margin-top:12px; background:#242424; padding:12px; border:2px solid #555; font-size:13px;">
+              <div><strong>Current Chunk:</strong> <span id="chk-out" style="color:#55FF55; font-family:'JetBrains Mono',monospace;"></span></div>
+              <div style="margin-top:4px;"><strong>Chunk Block Range:</strong> <span id="chk-bounds" style="color:#FFFF55; font-family:'JetBrains Mono',monospace;"></span></div>
+              <div style="margin-top:4px;"><strong>Region File:</strong> <span id="chk-region" style="color:#55FFFF; font-family:'JetBrains Mono',monospace;"></span></div>
+              <div style="margin-top:4px;"><strong>Slime Status:</strong> <span id="slime-status" style="font-weight:700;"></span></div>
+            </div>
+
+            <h3 style="margin:14px 0 8px; color:#FFFF55;">2. Quick /locate Commands</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="mc-btn" onclick="copyText('/seed', 'Copied /seed')">/seed</button>
+              <button class="mc-btn" onclick="copyText('/locate structure minecraft:trial_chambers', 'Copied Trial Chambers')">Trial Chambers</button>
+              <button class="mc-btn" onclick="copyText('/locate structure minecraft:village_plains', 'Copied Village')">Village</button>
+              <button class="mc-btn" onclick="copyText('/locate structure minecraft:stronghold', 'Copied Stronghold')">Stronghold</button>
+              <button class="mc-btn" onclick="copyText('/locate structure minecraft:ancient_city', 'Copied Ancient City')">Ancient City</button>
+              <button class="mc-btn" onclick="copyText('/locate biome minecraft:cherry_grove', 'Copied Cherry Grove')">Cherry Grove</button>
+            </div>
+          </div>
+
+          <div class="mc-slot">
+            <h3 style="margin:0 0 6px; color:#80FF20;">3. Interactive ChunkBase-Style Grid</h3>
+            <p style="font-size:12px; color:#D1D5DB; margin:0 0 8px;">Drag to pan or click any chunk square to copy its center <code>/tp</code> command (Y=35 for slime farms below Y=40).</p>
+            <canvas id="chunk-canvas" width="440" height="440"></canvas>
+            <div id="map-hover-info" style="margin-top:8px; font-family:'JetBrains Mono',monospace; font-size:12px; color:#FFFF55; text-align:center;">Hover or click a chunk on the map</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: COMMAND SUITE -->
+    <section id="tab-commands" class="tab-panel">
+      <div class="mc-window">
+        <div class="mc-window-header">
+          <span>1.21+ /GIVE, /TELLRAW &amp; COMMAND SUITE</span>
+          <span class="badge-xp">Data Components + Commands</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="mc-slot">
+            <h3 style="margin:0 0 8px; color:#FFFF55;">⚔️ Custom 1.21+ /give Generator</h3>
+            <div class="grid-2">
+              <div><label style="color:#FFF;">Item ID:</label><input type="text" id="give-item" class="mc-input" value="netherite_spear" oninput="buildGive()" /></div>
+              <div><label style="color:#FFF;">Count:</label><input type="number" id="give-count" class="mc-input" value="1" min="1" max="64" oninput="buildGive()" /></div>
+            </div>
+            <label style="color:#FFF; margin-top:8px;">Custom Item Name:</label>
+            <input type="text" id="give-name" class="mc-input" value="Lion's Lance" oninput="buildGive()" />
+            <label style="color:#FFF; margin-top:8px;">Enchantment &amp; Level:</label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="give-ench" class="mc-input" value="lunge" oninput="buildGive()" />
+              <input type="number" id="give-lvl" class="mc-input" value="3" style="max-width:90px;" oninput="buildGive()" />
+            </div>
+            <label style="color:#FFF; font-weight:500; display:flex; align-items:center; gap:6px; cursor:pointer; margin-top:8px;">
+              <input type="checkbox" id="give-unbreakable" checked onchange="buildGive()" /> Unbreakable Component
+            </label>
+            <textarea id="give-out" class="mc-textarea" rows="3" style="margin-top:8px;" readonly></textarea>
+            <button class="mc-btn" style="margin-top:8px; width:100%;" onclick="copyText(document.getElementById('give-out').value, '/give Command Copied!')">📋 Copy /give Command</button>
+          </div>
+
+          <div class="mc-slot">
+            <h3 style="margin:0 0 8px; color:#55FFFF;">💬 /tellraw &amp; /title Generator</h3>
+            <label style="color:#FFF;">Display Message:</label>
+            <input type="text" id="tr-text" class="mc-input" value="[Click here to teleport to Spawn]" oninput="buildTellraw()" />
+            <div class="grid-2" style="margin-top:8px;">
+              <div>
+                <label style="color:#FFF;">Text Color:</label>
+                <select id="tr-color" class="mc-select" onchange="buildTellraw()">
+                  <option value="green">Green (#55FF55)</option>
+                  <option value="gold">Gold (#FFAA00)</option>
+                  <option value="aqua">Aqua (#55FFFF)</option>
+                  <option value="yellow">Yellow (#FFFF55)</option>
+                  <option value="light_purple">Light Purple (#FF55FF)</option>
+                  <option value="red">Red (#FF5555)</option>
+                </select>
+              </div>
+              <div>
+                <label style="color:#FFF;">Command Type:</label>
+                <select id="tr-type" class="mc-select" onchange="buildTellraw()">
+                  <option value="tellraw">/tellraw @a (Chat)</option>
+                  <option value="title">/title @a title (Screen)</option>
+                  <option value="actionbar">/title @a actionbar</option>
+                </select>
+              </div>
+            </div>
+            <label style="color:#FFF; margin-top:8px;">Run Command on Click:</label>
+            <input type="text" id="tr-cmd" class="mc-input" value="/spawn" oninput="buildTellraw()" />
+            <textarea id="tr-out" class="mc-textarea" rows="3" style="margin-top:8px;" readonly></textarea>
+            <button class="mc-btn" style="margin-top:8px; width:100%;" onclick="copyText(document.getElementById('tr-out').value, 'JSON Command Copied!')">📋 Copy JSON Command</button>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:16px; font-weight:800;">📚 Searchable Minecraft 1.21+ Command Library</h3>
+            <input type="text" id="cmd-search" class="mc-input" style="max-width:340px;" placeholder="Search commands..." oninput="filterCommands()" />
+          </div>
+          <div id="cmd-library-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: TICKS, ANVIL XP OPTIMIZER & POTIONS -->
+    <section id="tab-reference" class="tab-panel">
+      <div class="mc-window">
+        <div class="mc-window-header">
+          <span>REDSTONE &amp; /TICK CALCULATOR</span>
+          <span class="badge-xp">20 Game Ticks = 1 Second</span>
+        </div>
+        <div class="grid-3">
+          <div><label>Game Ticks (20/sec):</label><input type="number" id="tick-game" class="mc-input" value="200" oninput="calcTicks('game')" /></div>
+          <div><label>Redstone Ticks (10/sec):</label><input type="number" id="tick-rs" class="mc-input" value="100" oninput="calcTicks('rs')" /></div>
+          <div><label>Real Seconds:</label><input type="number" id="tick-sec" class="mc-input" value="10" oninput="calcTicks('sec')" /></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+          <button class="mc-btn" onclick="copyText('/time set day', 'Copied /time set day')">Day (1000)</button>
+          <button class="mc-btn" onclick="copyText('/time set noon', 'Copied /time set noon')">Noon (6000)</button>
+          <button class="mc-btn" onclick="copyText('/time set night', 'Copied /time set night')">Night (13000)</button>
+          <button class="mc-btn" onclick="copyText('/tick rate 20', 'Copied /tick rate 20')">/tick rate 20</button>
+          <button class="mc-btn" onclick="copyText('/tick sprint 1200', 'Copied /tick sprint 1200')">/tick sprint 1200</button>
+        </div>
+      </div>
+
+      <div class="mc-window">
+        <div class="mc-window-header">
+          <span>ANVIL ENCHANTMENT ORDER &amp; XP SAVER CALCULATOR (ALL GEAR + SPEAR)</span>
+          <span class="badge-xp">Minimizes Prior Work Penalty</span>
+        </div>
+        <p style="margin-top:0; font-size:14px;">Includes <strong>Spear</strong>, Sword, Axe, Mace, Trident, Bow, Crossbow, Shield, Pickaxe, Shovel, Hoe, Helmet, Chestplate, Leggings, Boots, and Elytra. Edit <code>GEAR_ENCHANTS</code> in <code>data.js</code> anytime.</p>
+
+        <div class="grid-2">
+          <div class="mc-slot">
+            <label style="color:#FFFF55;">1. Select Weapon, Tool, or Armor:</label>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <div id="gear-sprite-preview" class="gear-sprite-box"></div>
+              <select id="ench-gear" class="mc-select" onchange="loadGearEnchants()">
+                <option value="spear" selected>Spear (Sharpness, Lunge, Looting, Knockback...)</option>
+                <option value="sword">Sword</option>
+                <option value="axe">Axe (Weapon / Chopping)</option>
+                <option value="mace">Mace (Density / Breach / Wind Burst)</option>
+                <option value="trident">Trident (Loyalty / Channeling / Riptide)</option>
+                <option value="bow">Bow</option>
+                <option value="crossbow">Crossbow</option>
+                <option value="shield">Shield</option>
+                <option value="pickaxe">Pickaxe</option>
+                <option value="shovel">Shovel</option>
+                <option value="hoe">Hoe</option>
+                <option value="helmet">Helmet</option>
+                <option value="chestplate">Chestplate</option>
+                <option value="leggings">Leggings</option>
+                <option value="boots">Boots</option>
+                <option value="elytra">Elytra</option>
+              </select>
+            </div>
+
+            <label style="color:#FFFF55; margin-top:12px;">2. Select Enchantment Books:</label>
+            <div id="ench-checkboxes" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap:6px; margin-top:6px;"></div>
+          </div>
+
+          <div class="mc-slot">
+            <h3 style="margin:0 0 8px; color:#80FF20;">⚒️ Optimal Anvil Combining Order</h3>
+            <div id="anvil-summary" style="background:#222; padding:10px; border:2px solid #555; margin-bottom:10px; font-size:14px;"></div>
+            <div id="anvil-steps-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mc-window">
+        <div class="mc-window-header">
+          <span>POTION BREWING GUIDE WITH MINECRAFT ITEM SPRITES</span>
+          <span class="badge-xp">Nether Wart + Water = Awkward</span>
+        </div>
+        <div class="potion-grid" id="potion-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
